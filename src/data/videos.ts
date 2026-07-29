@@ -20,7 +20,7 @@ export const tutorialVideos: TutorialVideo[] = [
     title: 'GLO LED Mask Guide',
     description: 'Get the best results from the GLO LED Mask with step-by-step usage and aftercare tips.',
     url: 'https://drive.google.com/file/d/1SK-AF62hREQBorn3g16IG-vuZZKwRJBo/view?usp=share_link',
-    thumbnail: 'https://www.rekovarecovery.com/glo-led-mask.jpg',
+    thumbnail: 'https://www.therabody.com/cdn/shop/files/Mask-Glo-PDP-New-Hero-1.webp?v=1761354804',
   },
   {
     id: 'depuffing-wand',
@@ -34,13 +34,13 @@ export const tutorialVideos: TutorialVideo[] = [
     title: 'Jetboots Prime Guide',
     description: 'Explore the Jetboots Prime recovery experience and learn how to use it safely and effectively.',
     url: 'https://drive.google.com/file/d/1KyvJyNJstxEJgY1DhXNt_zyB1uKrtXbj/view?usp=share_link',
-    thumbnail: 'https://www.rekovarecovery.com/jetboots-prime.jpg',
+    thumbnail: 'https://www.therabody.com/cdn/shop/files/Jetboots-Prime-PLP-Thumbnail-1-New.webp',
   },
   {
     id: 'thermback-led',
     title: 'ThermBack LED Guide',
     description: 'Watch the ThermBack LED tutorial to learn how to use the heated back wrap for recovery and comfort.',
     url: 'https://www.youtube.com/watch?v=rJkcRA6a1qo&t=31s',
-    thumbnail: 'https://www.rekovarecovery.com/thermback-led.jpg',
+    thumbnail: 'https://www.therabody.eu/cdn/shop/files/ThermBack-LED-Hero-3.webp?v=1760130926&width=800',
   },
 ];

@@ -12,9 +12,26 @@ interface GuestInfo {
 const initialGuestInfo: GuestInfo = { name: '', email: '', phone: '' };
 
 function App() {
-  const assetBase = window.location.pathname.startsWith('/Rekova-Recovery/')
-    ? '/Rekova-Recovery/'
-    : '/';
+  const getPublicBasePath = () => {
+    const { pathname } = window.location;
+    if (pathname.startsWith('/Rekova-Recovery/')) return '/Rekova-Recovery/';
+    if (pathname === '/app' || pathname.startsWith('/app/')) return '/app/';
+    return '/';
+  };
+  const publicBaseUrl = new URL(getPublicBasePath(), window.location.origin);
+  const resolvePublicAsset = (assetPath: string) => {
+    const cleanPath = assetPath.replace(/^\/+/, '');
+    return new URL(cleanPath, publicBaseUrl).toString();
+  };
+  const resolveRootAsset = (assetPath: string) => {
+    const cleanPath = assetPath.replace(/^\/+/, '');
+    return `${window.location.origin}/${cleanPath}`;
+  };
+  const resolveImageUrl = (url: string) => {
+    if (!url) return '';
+    if (/^https?:\/\//i.test(url)) return url;
+    return resolvePublicAsset(url);
+  };
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState<RecoveryItem | null>(null);
   const [planCondition, setPlanCondition] = useState<'travel' | 'legs' | 'feet' | 'inflamed' | 'stressed'>('travel');
@@ -121,13 +138,22 @@ function App() {
                   </div>
                   <div className="partners-grid">
                     <div className="partner-card partner-therabody">
-                      <img src={`${assetBase}partners/therabody.svg`} alt="Therabody" />
+                      <img
+                        src={resolvePublicAsset('partners/therabody.svg')}
+                        alt="Therabody"
+                      />
                     </div>
                     <div className="partner-card partner-hyperice">
-                      <img src={`${assetBase}partners/hyperice.svg`} alt="Hyperice" />
+                      <img
+                        src={resolvePublicAsset('partners/hyperice.svg')}
+                        alt="Hyperice"
+                      />
                     </div>
                     <div className="partner-card partner-clearlight">
-                      <img src={`${assetBase}partners/clearlight.svg`} alt="Clearlight" />
+                      <img
+                        src={resolvePublicAsset('partners/clearlight.svg')}
+                        alt="Clearlight"
+                      />
                     </div>
                   </div>
                 </div>
@@ -151,12 +177,12 @@ function App() {
                   <div key={video.id} className="mobile-card">
                     {matched?.imageUrl && (
                       <img
-                        src={matched.imageUrl}
+                        src={resolveImageUrl(matched.imageUrl)}
                         alt={video.title}
                         className="guide-equipment-image"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
-                          e.currentTarget.src = `${assetBase}rekova-logo.png`;
+                          e.currentTarget.src = resolveRootAsset('rekova-logo.png');
                         }}
                       />
                     )}
@@ -363,12 +389,12 @@ function App() {
           <div className="equipment-details">
             {selectedItem.imageUrl && (
               <img
-                src={selectedItem.imageUrl}
+                src={resolveImageUrl(selectedItem.imageUrl)}
                 alt={selectedItem.name}
                 className="equipment-image"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
-                  e.currentTarget.src = `${assetBase}rekova-logo.png`;
+                  e.currentTarget.src = resolveRootAsset('rekova-logo.png');
                 }}
               />
             )}
@@ -542,7 +568,14 @@ function App() {
       <div className="auth-shell">
         <div className="auth-card">
           <div className="auth-brand">
-            <img src={`${assetBase}rekova-logo.png`} alt="Rekova logo" />
+            <img
+              src={resolvePublicAsset('rekova-logo.png')}
+              alt="Rekova logo"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = resolveRootAsset('rekova-logo.png');
+              }}
+            />
             <div>
               <p>Rekova Academy</p>
               <span>Recovery onboarding</span>
@@ -606,7 +639,14 @@ function App() {
     <div className="mobile-app-layout">
       <div className="mobile-app-header">
         <div className="brand-inline">
-          <img src={`${assetBase}rekova-logo.png`} alt="Rekova logo" />
+          <img
+            src={resolvePublicAsset('rekova-logo.png')}
+            alt="Rekova logo"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = resolveRootAsset('rekova-logo.png');
+            }}
+          />
           <div>
             <p>Rekova Academy</p>
           </div>
