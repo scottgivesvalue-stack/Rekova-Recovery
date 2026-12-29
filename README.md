@@ -40,3 +40,7 @@ http://localhost:4173/
 ## Next step
 
 This app is ready to evolve into a mobile experience using React Native or Expo.
+
+## Website
+
+The public pages at www.rekovarecovery.com live in the RekovaRecovery repository. A push to `main` here combines them with this app and publishes both.
